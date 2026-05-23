@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Pune</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            background: #F4C2C2; /* Updated to Baby Pink */
+            text-align: center; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .card { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #007bff; color: white; }
+        #feedbackForm { display: none; margin-top: 20px; border-top: 1px solid #ccc; padding-top: 15px; }
+        input, textarea { width: 90%; margin: 5px 0; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+
+        .toggle-link { 
+            color: #007bff; 
+            text-decoration: underline; 
+            cursor: pointer; 
+            display: block; 
+            margin: 15px 0; 
+            transition: color 0.3s ease, font-weight 0.3s ease; 
+        }
+
+        .toggle-link:hover { 
+            color: #004085; 
+            font-weight: bold; 
+            text-decoration: none; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🌤 Weather Information</h1>
+    <h2>Pune, India</h2>
+    
+    <p><b>Temp:</b> 28°C | <b>Sunny</b> | <b>Humidity:</b> 60%</p>
+    
+    <table>
+        <tr><th>Time</th><th>Temp</th><th>Condition</th></tr>
+        <tr><td>Morning</td><td>25°C</td><td>Sunny</td></tr>
+        <tr><td>Afternoon</td><td>30°C</td><td>Hot</td></tr>
+        <tr><td>Night</td><td>23°C</td><td>Cool</td></tr>
+    </table>
+
+    <span class="toggle-link" onclick="toggleForm()">Give us Feedback</span>
+
+    <div id="feedbackForm">
+        <h3>User Feedback</h3>
+        <form id="fForm" onsubmit="submitForm(event)">
+            <input type="text" placeholder="Your Name" required>
+            <textarea placeholder="Your Message" rows="3" required></textarea>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <p style="font-size: 0.8em; margin-top: 20px;">© 2026 Weather Web Page</p>
+</div>
+
+<script>
+    function toggleForm() {
+        const form = document.getElementById('feedbackForm');
+        form.style.display = (form.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function submitForm(e) {
+        e.preventDefault();
+        alert("Thank you for your feedback!");
+        document.getElementById('fForm').reset();
+        toggleForm();
+    }
+</script>
+
+</body>
+</html>
